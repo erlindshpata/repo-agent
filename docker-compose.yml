@@ -1,0 +1,21 @@
+# Brings up the Ollama LLM server that RepoAgent talks to.
+#
+# The agent itself (main.py) is run on the HOST (see README) so it has direct
+# access to the local Docker daemon for the sandbox tool. Only Ollama is
+# containerized here.
+#
+#   docker compose up -d ollama
+#   docker exec -it repo-agent-ollama ollama pull qwen2.5-coder:7b
+#
+services:
+  ollama:
+    image: ollama/ollama
+    container_name: repo-agent-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_data:

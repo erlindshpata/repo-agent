@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Env / secrets
+.env
+
+# ChromaDB persistent store
+.chroma_db/
+
+# OS noise
+.DS_Store

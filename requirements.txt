@@ -1,0 +1,25 @@
+# Core agent orchestration
+langgraph>=0.2
+
+# LLM integration — pick a provider via REPOAGENT_LLM_PROVIDER (ollama | gemini).
+langchain-core>=0.3
+langchain-ollama>=0.2          # local open-source models (default provider)
+langchain-google-genai>=2.0    # Google Gemini (optional; only needed for gemini)
+
+# Vector DB / retrieval (embedded, persistent, local embeddings — no API key)
+chromadb>=0.5
+
+# Docker sandbox
+docker>=7.0
+
+# Config / settings
+pydantic>=2.7
+pydantic-settings>=2.4
+python-dotenv>=1.0
+
+# Placeholder for a future HTTP API layer (unused today, kept per project spec)
+fastapi>=0.110
+
+# Local dev test runner. NOTE: the sandbox container bakes in its own pytest
+# (see sandbox.Dockerfile); this entry is for running tests on the host.
+pytest>=8.0
